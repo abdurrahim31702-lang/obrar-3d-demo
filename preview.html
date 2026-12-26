@@ -102,6 +102,28 @@ footer{background:var(--ink);color:#f3d9ae;padding:3rem clamp(1rem,6vw,5rem) 7re
 html{scroll-behavior:auto}.marquee div{animation:none}.chapter,.card,.flavor{transition:none}
 .film-track{height:120vh}
 }
+
+/* Photo-first hero v2 */
+.photo-hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;background:#1a120b}
+.photo-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.photo-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,3,.18),rgba(10,6,3,.05) 40%,rgba(10,6,3,.72))}
+.photo-hero-copy{position:relative;z-index:2;color:#fff;padding:clamp(24px,6vw,72px);max-width:900px}
+.eyebrow.light{color:#ffd9a0}
+.giant-photo{font-family:Fraunces,serif;font-size:clamp(84px,18vw,240px);line-height:.85;margin:0;letter-spacing:.01em;text-shadow:0 10px 50px rgba(0,0,0,.45)}
+.hero-line{font-family:Fraunces,serif;font-size:clamp(30px,5vw,58px);line-height:1.05;margin:18px 0 10px}
+.hero-sub{font-size:clamp(16px,2vw,20px);max-width:560px;opacity:.92}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.cta.solid{background:#fff;color:#1a120b;padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none}
+.cta.ghost{border:1.5px solid #fff;color:#fff;padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none}
+.photo-credit{position:absolute;right:16px;bottom:12px;z-index:2;color:rgba(255,255,255,.75);font-size:12px}
+.film{opacity:.98}.film-track{height:220vh!important}.giant{font-size:clamp(56px,11vw,150px)!important;opacity:.16!important}
+.photo-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px;background:#fff8ef}
+.photo-strip figure{margin:0;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:4/5}
+.photo-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.photo-strip figure:hover img{transform:scale(1.05)}
+.photo-strip figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.story-img{width:100%;border-radius:22px;aspect-ratio:4/3;object-fit:cover;margin-bottom:22px}
+@media(max-width:700px){.photo-strip{grid-template-columns:repeat(2,1fr)}.photo-hero{min-height:88svh}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"OBRAR Madrid (concepto demo)","address":[{"@type":"PostalAddress","streetAddress":"Galileo 9","addressLocality":"Madrid","postalCode":"28015","addressCountry":"ES"},{"@type":"PostalAddress","streetAddress":"Divino Pastor 5","addressLocality":"Madrid","postalCode":"28004","addressCountry":"ES"}],"telephone":"+34 663 600 284"}</script>
 </head>
@@ -115,12 +137,18 @@ html{scroll-behavior:auto}.marquee div{animation:none}.chapter,.card,.flavor{tra
 </header>
 
 <main id="inicio">
+<section class="photo-hero" aria-label="OBRAR Madrid">
+<img src="assets/milhojas.jpg" alt="Milhojas de OBRAR: capas de hojaldre dorado y crema de vainilla" fetchpriority="high">
+<div class="photo-hero-shade"></div>
+<div class="photo-hero-copy"><p class="eyebrow light">Pastelería &amp; Bollería · Madrid</p><h1 class="giant-photo">OBRAR</h1><p class="hero-line">El milhojas que Madrid<br>hace cola por probar.</p><p class="hero-sub">Hojaldre laminado a diario en Chamberí y Malasaña. Sin web hasta hoy: esta es la propuesta.</p><div class="hero-ctas"><a class="cta solid" href="#carta">Ver la carta</a><a class="cta ghost" href="#encargos">Encargar</a></div></div>
+<p class="photo-credit">Foto: @obrarmadrid / @miguelyeste · demo</p>
+</section>
 <!-- 3D SCROLL FILM -->
 <section class="film" id="film" aria-label="Película de hojaldre en 3D controlada por scroll">
 <div class="film-sticky">
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="fallback" aria-hidden="true"><div class="pastry-css"><i></i><i></i><i></i><i></i><i></i></div></div>
-<h1 class="giant" aria-label="OBRAR Madrid">OBRAR</h1>
+<p class="giant" aria-hidden="true">HOJALDRE</p>
 <p class="giant-sub">MADRID · OBRANDO A DIARIO</p>
 <div class="chapters" aria-live="polite">
 <article class="chapter active" data-chapter="0"><span>01 · Trigo</span><h2>Todo empieza<br>en el grano.</h2><p>Harina, mantequilla y tiempo. La materia prima antes del gesto.</p></article>
@@ -137,6 +165,12 @@ html{scroll-behavior:auto}.marquee div{animation:none}.chapter,.card,.flavor{tra
 
 <div class="marquee" aria-hidden="true"><div>HOJALDRE ✦ MILHOJAS ✦ PLIÉ GIANDUJA ✦ PANETTONE ✦ CROISSANT PISTACHO ✦ GALLETA OBRAR ✦ CAFÉ DE ESPECIALIDAD ✦ HOJALDRE ✦ MILHOJAS ✦ PLIÉ GIANDUJA ✦ PANETTONE ✦</div></div>
 
+<section class="photo-strip" aria-label="Galería OBRAR">
+<figure><img src="assets/panettone.jpg" alt="Interior de panettone de chocolate de OBRAR" loading="lazy"><figcaption>Panettone de chocolate</figcaption></figure>
+<figure><img src="assets/navidad.jpg" alt="Escaparate de OBRAR en Divino Pastor 5" loading="lazy"><figcaption>Divino Pastor 5</figcaption></figure>
+<figure><img src="assets/familia.jpg" alt="Interior del obrador OBRAR" loading="lazy"><figcaption>El obrador</figcaption></figure>
+<figure><img src="assets/founders.jpg" alt="Gabriela Vera y Miguel Yeste, fundadores de OBRAR" loading="lazy"><figcaption>Gabriela &amp; Miguel</figcaption></figure>
+</section>
 <!-- FLAVOR CHAPTERS -->
 <section class="flavors" aria-label="Sabores">
 <button class="flavor pistacho" data-flavor="Pistacho"><span>Verde</span><strong>Pistacho</strong><small>Croissant pistacho · 5,90 €*</small></button>
@@ -148,7 +182,7 @@ html{scroll-behavior:auto}.marquee div{animation:none}.chapter,.card,.flavor{tra
 
 <!-- STORY -->
 <section class="story" id="historia">
-<div><p class="eyebrow">El obrador</p><h2>Entre laboratorio<br>y galería.</h2></div>
+<div><img class="story-img" src="assets/interior.jpg" alt="Interior laboratorio-galería de OBRAR" loading="lazy"><p class="eyebrow">El obrador</p><h2>Entre laboratorio<br>y galería.</h2></div>
 <div class="story-copy">
 <p><strong>Miguel Yeste</strong> — formado con Paco Torreblanca y Albert Adrià, pastelero en Coque (dos estrellas Michelin) — abrió OBRAR en Chamberí en diciembre de 2024 con una obsesión: la masa laminada. Gabriela Vera firma la imagen; Javi Sánchez, la sala y el café.</p>
 <p>Su regla es simple: <em>una pieza puede ser muy bonita, pero si no está deliciosa, no sale.</em> En noviembre de 2026 llegó el segundo obrador, en Malasaña.</p>
@@ -208,7 +242,7 @@ html{scroll-behavior:auto}.marquee div{animation:none}.chapter,.card,.flavor{tra
 
 <footer>
 <p><strong>OBRAR MADRID</strong> — Obrando a diario.</p>
-<p>Concepto demo de <strong>AIRO Studio</strong> para revisión del cliente. Sin fotografías de OBRAR; escena 3D estilizada original. Ideas de interacción inspiradas en referencias públicas de diseño, sin copiar activos.</p>
+<p>Concepto demo de <strong>AIRO Studio</strong> para revisión del cliente. Fotografías públicas de @obrarmadrid usadas solo en esta demo privada para revisión; sustituir/licenciar antes de publicar. Escena 3D secundaria estilizada. Ideas de interacción inspiradas en referencias públicas de diseño, sin copiar activos.</p>
 </footer>
 
 <div class="mobile-cta"><a href="tel:+34663600284">Llamar</a><a href="#encargos">Encargar</a><a href="https://maps.google.com/?q=OBRAR+Galileo+9+Madrid" target="_blank" rel="noopener">Cómo llegar</a></div>
