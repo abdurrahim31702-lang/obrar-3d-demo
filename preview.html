@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBRAR Madrid — Concepto demo AIRO Studio</title>
+<meta name="description" content="Concepto demo de AIRO Studio para OBRAR Madrid: pastelería y bollería, hojaldre en 3D, carta, encargos y dos obradores.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>:root{--cream:#f7ead9;--paper:#fff8ee;--ink:#2b1a10;--gold:#c98a2d;--amber:#e9b44c;--pink:#f3c6c6;--pist:#b7c99a;--brown:#6b3f22;--radius:28px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+a{color:inherit}.sr{position:absolute;left:-9999px}.skip{position:absolute;left:1rem;top:-4rem;background:#fff;padding:.7rem 1rem;z-index:99;border-radius:999px}.skip:focus{top:1rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.demo-bar{background:var(--ink);color:#ffe9c4;text-align:center;font-size:.78rem;font-weight:700;padding:.55rem 1rem;position:relative;z-index:30}
+.nav{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1rem,4vw,3rem);background:rgba(255,248,238,.86);backdrop-filter:blur(14px);border-bottom:1px solid #ead9bf}
+.brand{font-family:Fraunces,serif;font-weight:900;font-size:1.5rem;letter-spacing:.04em;text-decoration:none}.brand span{display:block;font-family:Inter;font-size:.58rem;letter-spacing:.42em;color:var(--gold)}
+.nav nav{display:flex;gap:1.4rem}.nav nav a{text-decoration:none;font-weight:700;font-size:.92rem}
+.pill,.cta{background:var(--ink);color:#fff;padding:.75rem 1.3rem;border-radius:999px;text-decoration:none;font-weight:800;display:inline-block}
+/* film */
+.film{position:relative;background:radial-gradient(1000px 600px at 70% 30%,#ffe3ae,transparent),linear-gradient(160deg,#f9dfae,#f3c98b 55%,#e8a95c)}
+.film-track{height:420vh}
+.film-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{display:none;position:absolute;inset:0;place-items:center}
+body.no-webgl .fallback{display:grid}body.no-webgl #scene{display:none}
+.pastry-css{width:min(46vw,340px)}
+.pastry-css i{display:block;height:34px;margin:8px auto;border-radius:50%;background:linear-gradient(90deg,#b96f24,#f0bd67,#b96f24);box-shadow:0 10px 24px rgba(90,45,5,.28)}
+.pastry-css i:nth-child(2),.pastry-css i:nth-child(4){background:linear-gradient(90deg,#fff3dc,#ffe6bd,#fff3dc);width:92%}
+.giant{position:absolute;left:50%;top:7%;transform:translateX(-50%);margin:0;font-family:Fraunces,serif;font-weight:900;font-size:clamp(4.5rem,17vw,15rem);line-height:.85;letter-spacing:.01em;color:rgba(43,26,16,.92);mix-blend-mode:multiply;pointer-events:none;white-space:nowrap}
+.giant-sub{position:absolute;left:50%;top:calc(7% + clamp(4rem,15vw,13rem));transform:translateX(-50%);letter-spacing:.45em;font-weight:800;font-size:.72rem;white-space:nowrap}
+.chapters{position:absolute;left:clamp(1rem,5vw,4rem);bottom:9%;max-width:480px}
+.chapter{position:absolute;bottom:0;left:0;width:min(88vw,480px);opacity:0;transform:translateY(26px);transition:opacity .45s,transform .45s;pointer-events:none;background:rgba(255,248,238,.72);backdrop-filter:blur(10px);padding:1.2rem 1.4rem;border-radius:var(--radius);border:1px solid rgba(255,255,255,.7)}
+.chapter.active{opacity:1;transform:none;pointer-events:auto;position:relative}
+.chapter span,.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.7rem;font-weight:800;color:var(--brown)}
+.chapter h2,.story h2,.menu h2,.order h2,.visit h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.95;margin:.4rem 0}
+.chapter p{line-height:1.55;margin:.3rem 0 0}
+.progress{position:absolute;right:clamp(1rem,4vw,3rem);top:22%;width:5px;height:52%;background:rgba(43,26,16,.18);border-radius:99px;overflow:hidden}
+.progress i{display:block;width:100%;height:0;background:var(--ink)}
+.scroll-hint{position:absolute;right:clamp(1rem,4vw,3rem);bottom:5%;font-weight:800;font-size:.8rem;letter-spacing:.14em}
+/* marquee + flavors */
+.marquee{background:var(--ink);color:#ffd98f;overflow:hidden;padding:.9rem 0;font-family:Fraunces,serif;font-size:1.25rem;white-space:nowrap}
+.marquee div{display:inline-block;animation:scroll 26s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.flavors{display:grid;grid-template-columns:repeat(4,1fr)}
+.flavor{border:0;padding:2.2rem 1.2rem;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:transform .25s,filter .25s;min-height:180px}
+.flavor:hover,.flavor:focus-visible{filter:saturate(1.25);transform:translateY(-4px)}
+.flavor span{display:block;letter-spacing:.3em;text-transform:uppercase;font-size:.68rem;font-weight:800}
+.flavor strong{display:block;font-family:Fraunces,serif;font-size:clamp(1.9rem,4vw,3rem);margin:.3rem 0}
+.pistacho{background:#dfe8c9}.gianduja{background:#f0cf9a}.limon{background:#f7e7a1}.vainilla{background:#f6d9d2}
+.flavor-note{text-align:center;padding:1rem;font-weight:600;background:var(--cream);margin:0}
+/* sections */
+.story,.menu,.order,.visit{padding:clamp(3.5rem,9vw,7rem) clamp(1rem,6vw,5rem)}
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;background:var(--paper)}
+.story-copy{font-size:1.08rem;line-height:1.7}
+.awards{list-style:none;padding:0;display:grid;gap:.8rem}
+.awards li{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #e3cda8;padding:.9rem 0}
+.awards span{color:#7a5a38}
+.menu{background:linear-gradient(180deg,#fdf1de,#f9e3ec)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2.4rem}
+.card{background:rgba(255,255,255,.82);border:1px solid #f0dcc0;border-radius:var(--radius);padding:1.5rem;box-shadow:0 18px 40px rgba(107,63,34,.09);transition:transform .25s}
+.card:hover{transform:translateY(-6px) rotate(-.4deg)}
+.card h3{font-family:Fraunces,serif;font-size:1.65rem;margin:.5rem 0}
+.card p{color:#6d4c2e;line-height:1.5}.card strong{font-size:1.15rem}
+.hero-card{background:var(--ink);color:#ffe9c4}.hero-card p{color:#f3d9ae}
+.tag{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.fine{font-size:.85rem;color:#7a5a38;line-height:1.5}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:3rem;background:var(--cream)}
+.order p{line-height:1.65;font-size:1.05rem}
+form{display:grid;gap:1rem;background:#fff;border-radius:var(--radius);padding:1.6rem;box-shadow:0 24px 50px rgba(107,63,34,.13)}
+label{display:grid;gap:.4rem;font-weight:700}
+input,select{font:inherit;padding:.9rem 1rem;border:1.5px solid #e3cda8;border-radius:14px;background:#fffdf8;min-height:50px}
+button[type=submit],#aiForm button{background:var(--gold);color:#fff;border:0;padding:1rem;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;min-height:52px}
+.form-msg{margin:0;font-weight:700;color:#38611f}
+.visit{background:#fff8ee}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2rem}
+.places article{border:1.5px solid #ecd9ba;border-radius:var(--radius);padding:1.6rem;background:#fff}
+.places h3{font-family:Fraunces,serif;font-size:2rem;margin:.2rem 0}
+.places p{line-height:1.6}.places a{font-weight:800}
+footer{background:var(--ink);color:#f3d9ae;padding:3rem clamp(1rem,6vw,5rem) 7rem;line-height:1.6}
+.mobile-cta{display:none}
+#aiBtn{position:fixed;right:1rem;bottom:1rem;z-index:40;background:var(--ink);color:#ffd98f;border:0;border-radius:999px;padding:1rem 1.3rem;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 16px 36px rgba(0,0,0,.28);min-height:52px}
+#aiPanel{position:fixed;right:1rem;bottom:5.2rem;z-index:41;width:min(92vw,380px);max-height:min(72svh,620px);overflow:auto;background:#fff;border-radius:26px;box-shadow:0 30px 70px rgba(43,26,16,.3);padding:1.1rem}
+#aiPanel header{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+#aiPanel header span{display:block;font-size:.78rem;color:#7a5a38}
+#aiClose{border:0;background:var(--cream);width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+#aiLog{display:grid;gap:.6rem;margin:1rem 0}
+#aiLog p{margin:0;padding:.8rem 1rem;border-radius:18px;line-height:1.5}
+#aiLog .bot{background:#fdf1de}#aiLog .user{background:var(--ink);color:#fff;justify-self:end}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+.chips button{border:1.5px solid #e3cda8;background:#fff;border-radius:999px;padding:.55rem .9rem;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+#aiForm{display:flex;gap:.5rem;padding:0;box-shadow:none;background:transparent}
+#aiForm input{flex:1;min-width:0}
+.ai-fine{font-size:.75rem;color:#7a5a38;line-height:1.45}
+@media(max-width:820px){
+.nav nav{display:none}.story,.order{grid-template-columns:1fr}.flavors{grid-template-columns:1fr 1fr}
+.giant{top:12%}.chapters{bottom:15%}.progress{display:none}
+.mobile-cta{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:.7rem;right:.7rem;bottom:.7rem;z-index:35;background:rgba(43,26,16,.94);border-radius:999px;overflow:hidden}
+.mobile-cta a{color:#ffe9c4;text-align:center;padding:1rem .4rem;text-decoration:none;font-weight:800;min-height:52px}
+#aiBtn{bottom:4.9rem}footer{padding-bottom:11rem}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}.marquee div{animation:none}.chapter,.card,.flavor{transition:none}
+.film-track{height:120vh}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"OBRAR Madrid (concepto demo)","address":[{"@type":"PostalAddress","streetAddress":"Galileo 9","addressLocality":"Madrid","postalCode":"28015","addressCountry":"ES"},{"@type":"PostalAddress","streetAddress":"Divino Pastor 5","addressLocality":"Madrid","postalCode":"28004","addressCountry":"ES"}],"telephone":"+34 663 600 284"}</script>
+</head>
+<body>
+<a class="skip" href="#carta">Saltar a la carta</a>
+<div class="demo-bar">Concepto demo creado por AIRO Studio para revisión · No es la web oficial de OBRAR · Precios públicos listados, verificar antes de publicar</div>
+<header class="nav" aria-label="Principal">
+<a class="brand" href="#inicio">OBRAR<span>MADRID</span></a>
+<nav><a href="#historia">Historia</a><a href="#carta">Carta</a><a href="#encargos">Encargos</a><a href="#visitanos">Visítanos</a></nav>
+<a class="pill" href="#encargos">Encargar</a>
+</header>
+
+<main id="inicio">
+<!-- 3D SCROLL FILM -->
+<section class="film" id="film" aria-label="Película de hojaldre en 3D controlada por scroll">
+<div class="film-sticky">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true"><div class="pastry-css"><i></i><i></i><i></i><i></i><i></i></div></div>
+<h1 class="giant" aria-label="OBRAR Madrid">OBRAR</h1>
+<p class="giant-sub">MADRID · OBRANDO A DIARIO</p>
+<div class="chapters" aria-live="polite">
+<article class="chapter active" data-chapter="0"><span>01 · Trigo</span><h2>Todo empieza<br>en el grano.</h2><p>Harina, mantequilla y tiempo. La materia prima antes del gesto.</p></article>
+<article class="chapter" data-chapter="1"><span>02 · Masa</span><h2>La masa<br>descansa.</h2><p>Pliegues, frío y paciencia. El obrador visible tras el cristal.</p></article>
+<article class="chapter" data-chapter="2"><span>03 · Laminado</span><h2>Capa sobre<br>capa.</h2><p>El hojaldre se separa al hacer scroll: así se construye la textura.</p></article>
+<article class="chapter" data-chapter="3"><span>04 · Milhojas</span><h2>Anatomía<br>del milhojas.</h2><p>Hojaldre invertido, crema de vainilla y caramelizado. La estrella de la casa.</p></article>
+<article class="chapter" data-chapter="4"><span>05 · A la mesa</span><h2>Recién<br>obrado.</h2><p>Dos obradores en Madrid. Ven temprano: lo bueno se agota.</p><a class="cta" href="#carta">Ver la carta ↓</a></article>
+</div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<p class="scroll-hint">Desliza para obrar ↓</p>
+</div>
+<div class="film-track" aria-hidden="true"></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>HOJALDRE ✦ MILHOJAS ✦ PLIÉ GIANDUJA ✦ PANETTONE ✦ CROISSANT PISTACHO ✦ GALLETA OBRAR ✦ CAFÉ DE ESPECIALIDAD ✦ HOJALDRE ✦ MILHOJAS ✦ PLIÉ GIANDUJA ✦ PANETTONE ✦</div></div>
+
+<!-- FLAVOR CHAPTERS -->
+<section class="flavors" aria-label="Sabores">
+<button class="flavor pistacho" data-flavor="Pistacho"><span>Verde</span><strong>Pistacho</strong><small>Croissant pistacho · 5,90 €*</small></button>
+<button class="flavor gianduja" data-flavor="Gianduja"><span>Dorado</span><strong>Gianduja</strong><small>Plié gianduja · 5,80 €*</small></button>
+<button class="flavor limon" data-flavor="Limón"><span>Ácido</span><strong>Limón</strong><small>Bola limón · 4,90 €*</small></button>
+<button class="flavor vainilla" data-flavor="Vainilla"><span>Suave</span><strong>Vainilla</strong><small>Flan vainilla · 5,60 €*</small></button>
+</section>
+<p class="flavor-note" id="flavorNote" role="status">Toca un sabor: la escena cambia de color, como cambiaría la carta de temporada.</p>
+
+<!-- STORY -->
+<section class="story" id="historia">
+<div><p class="eyebrow">El obrador</p><h2>Entre laboratorio<br>y galería.</h2></div>
+<div class="story-copy">
+<p><strong>Miguel Yeste</strong> — formado con Paco Torreblanca y Albert Adrià, pastelero en Coque (dos estrellas Michelin) — abrió OBRAR en Chamberí en diciembre de 2024 con una obsesión: la masa laminada. Gabriela Vera firma la imagen; Javi Sánchez, la sala y el café.</p>
+<p>Su regla es simple: <em>una pieza puede ser muy bonita, pero si no está deliciosa, no sale.</em> En noviembre de 2026 llegó el segundo obrador, en Malasaña.</p>
+<ul class="awards">
+<li><strong>Solete Guía Repsol</strong><span>Verano 2025</span></li>
+<li><strong>Pastelero Revelación</strong><span>Madrid Fusión · Ene 2026</span></li>
+<li><strong>Pastry Talent of the Year</strong><span>La Liste · 2026 · único español</span></li>
+</ul>
+</div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="carta">
+<p class="eyebrow">Carta · precios públicos listados*</p>
+<h2>La carta,<br>sin colas de dudas.</h2>
+<div class="grid">
+<article class="card hero-card"><span class="tag">Estrella de la casa</span><h3>Milhojas clásico</h3><p>Hojaldre invertido, crema de vainilla, caramelizado.</p><strong>Precio en tienda</strong></article>
+<article class="card"><span class="tag">N.º 1 más pedido</span><h3>Plié Gianduja</h3><p>El favorito de la carta listada.</p><strong>5,80 €*</strong></article>
+<article class="card"><h3>Pain au Chocolat</h3><p>Clásico de hojaldre y chocolate.</p><strong>3,60 €*</strong></article>
+<article class="card"><h3>Croissant Pistacho</h3><p>Laminado relleno de pistacho.</p><strong>5,90 €*</strong></article>
+<article class="card"><h3>Monkey Bread de Canela</h3><p>Para compartir. O no.</p><strong>3,60 €*</strong></article>
+<article class="card"><h3>Galleta OBRAR</h3><p>Chocolate, avellana y caramelo.</p><strong>9,00 €*</strong></article>
+<article class="card"><h3>Bola Tiramisú</h3><p>Postre en formato bola.</p><strong>5,80 €*</strong></article>
+<article class="card"><h3>Flan Vainilla</h3><p>Suave, directo, de obrador.</p><strong>5,60 €*</strong></article>
+<article class="card"><h3>Panettone Chocolate</h3><p>Edición de temporada, por encargo.</p><strong>42,00 €*</strong></article>
+<article class="card"><h3>Croissant Mantequilla</h3><p>El examen diario del hojaldre.</p><strong>2,90 €*</strong></article>
+<article class="card"><h3>Bikinis en brioche</h3><p>Mixto, tres quesos, pastrami, mortadela.</p><strong>desde 12,00 €*</strong></article>
+<article class="card"><h3>Café de especialidad</h3><p>Latte, flat white, matcha y chai.</p><strong>desde 3,50 €*</strong></article>
+</div>
+<p class="fine">* Precios tomados de listados públicos (Uber Eats, dic 2026); pueden incluir recargo de plataforma y variar en tienda. Alérgenos: confirmar siempre con el obrador.</p>
+</section>
+
+<!-- PREORDER -->
+<section class="order" id="encargos">
+<div><p class="eyebrow">Encargos</p><h2>Reserva antes<br>de que se agote.</h2><p>Panettone, roscón y piezas de temporada por encargo, recogida en tienda. Este formulario es una demo: no envía datos a ningún sitio.</p></div>
+<form id="orderForm" novalidate>
+<label>Nombre<input name="name" autocomplete="name" required placeholder="Tu nombre"></label>
+<label>Producto<select name="product"><option>Panettone Chocolate — 42,00 €*</option><option>Milhojas clásico — precio en tienda</option><option>Caja surtida de bollería</option><option>Galleta OBRAR — 9,00 €*</option></select></label>
+<label>Recogida<select name="shop"><option>Galileo 9 · Chamberí</option><option>Divino Pastor 5 · Malasaña (takeaway)</option></select></label>
+<label>Fecha<input type="date" name="date" required></label>
+<button type="submit">Solicitar encargo (demo)</button>
+<p class="form-msg" id="formMsg" role="status"></p>
+</form>
+</section>
+
+<!-- LOCATIONS -->
+<section class="visit" id="visitanos">
+<p class="eyebrow">Visítanos</p><h2>Dos obradores,<br>una obsesión.</h2>
+<div class="places">
+<article><h3>Galileo 9</h3><p>Chamberí · 28015 Madrid<br>El obrador original, desde dic 2024.</p><p><strong>Lun–Vie 8:00–20:00<br>Sáb–Dom 9:00–20:00</strong></p><a href="https://maps.google.com/?q=OBRAR+Galileo+9+Madrid" target="_blank" rel="noopener">Cómo llegar ↗</a></article>
+<article><h3>Divino Pastor 5</h3><p>Malasaña · 28004 Madrid<br>Takeaway y obrador central, desde nov 2026.</p><p><strong>Horario a confirmar<br>con la tienda</strong></p><a href="https://maps.google.com/?q=OBRAR+Divino+Pastor+5+Madrid" target="_blank" rel="noopener">Cómo llegar ↗</a></article>
+<article><h3>Contacto</h3><p>Tel. <a href="tel:+34663600284">+34 663 600 284</a><br>Instagram <a href="https://instagram.com/obrarmadrid" target="_blank" rel="noopener">@obrarmadrid</a></p><p>Consejo: ven temprano. Las piezas estrella se agotan y suele haber cola.</p></article>
+</div>
+<p class="fine">Horario de Galileo según listados públicos mayoritarios; verificar antes de publicar. El de Divino Pastor no se afirma por conflicto entre fuentes.</p>
+</section>
+</main>
+
+<footer>
+<p><strong>OBRAR MADRID</strong> — Obrando a diario.</p>
+<p>Concepto demo de <strong>AIRO Studio</strong> para revisión del cliente. Sin fotografías de OBRAR; escena 3D estilizada original. Ideas de interacción inspiradas en referencias públicas de diseño, sin copiar activos.</p>
+</footer>
+
+<div class="mobile-cta"><a href="tel:+34663600284">Llamar</a><a href="#encargos">Encargar</a><a href="https://maps.google.com/?q=OBRAR+Galileo+9+Madrid" target="_blank" rel="noopener">Cómo llegar</a></div>
+
+<button id="aiBtn" aria-haspopup="dialog" aria-controls="aiPanel">✦ Ayuda 24×7</button>
+<section id="aiPanel" role="dialog" aria-modal="false" aria-label="Asistente demo OBRAR" hidden>
+<header><strong>Asistente OBRAR</strong><span>Demo AIRO · información y encargos</span><button id="aiClose" aria-label="Cerrar asistente">×</button></header>
+<div id="aiLog" aria-live="polite"><p class="bot">Hola 🤍 Soy el asistente demo. Pregúntame por horarios, tiendas, encargos o productos.</p></div>
+<div class="chips"><button data-q="horario">Horarios</button><button data-q="donde">Dónde estáis</button><button data-q="encargo">Encargos</button><button data-q="alergenos">Alérgenos</button></div>
+<form id="aiForm"><label class="sr" for="aiInput">Tu pregunta</label><input id="aiInput" placeholder="Escribe tu pregunta…" autocomplete="off"><button>Enviar</button></form>
+<p class="ai-fine">Información general de la demo. Alérgenos e ingredientes: confirmar siempre con el obrador antes de consumir.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script>(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var film=document.getElementById("film"),bar=document.getElementById("bar");
+var chapters=[].slice.call(document.querySelectorAll(".chapter"));
+var progress=0,target=0,flavorTint=null;
+function onScroll(){
+  var r=film.getBoundingClientRect(),total=film.offsetHeight-window.innerHeight;
+  target=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+  var idx=Math.min(4,Math.floor(target*5));
+  chapters.forEach(function(c,i){c.classList.toggle("active",i===idx);});
+  if(bar)bar.style.height=(target*100)+"%";
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* Flavor chapters tint the film */
+var note=document.getElementById("flavorNote");
+var tints={Pistacho:"#dfe8c9",Gianduja:"#f0cf9a","Limón":"#f7e7a1",Vainilla:"#f6d9d2"};
+document.querySelectorAll(".flavor").forEach(function(b){
+  b.addEventListener("click",function(){
+    flavorTint=tints[b.dataset.flavor];
+    film.style.background="linear-gradient(160deg,"+flavorTint+",#f3c98b)";
+    note.textContent=b.dataset.flavor+": así cambiaría la escena y la carta de temporada. Vuelve arriba y desliza para verlo.";
+    document.getElementById("inicio").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  });
+});
+
+/* Pre-order demo form: sends nowhere */
+document.getElementById("orderForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=e.target,msg=document.getElementById("formMsg");
+  if(!f.name.value.trim()||!f.date.value){msg.textContent="Completa nombre y fecha para la demo.";return;}
+  msg.textContent="✓ Demo: encargo de "+f.product.value+" para "+f.name.value.trim()+" en "+f.shop.value+" el "+f.date.value+". No se ha enviado nada; en producción se confirmaría por teléfono/WhatsApp.";
+});
+
+/* Rule-based AI support */
+var panel=document.getElementById("aiPanel"),log=document.getElementById("aiLog");
+document.getElementById("aiBtn").addEventListener("click",function(){panel.hidden=!panel.hidden;if(!panel.hidden)document.getElementById("aiInput").focus();});
+document.getElementById("aiClose").addEventListener("click",function(){panel.hidden=true;});
+function reply(q){
+  q=q.toLowerCase();
+  if(/horario|hora|abierto|cierra|abre/.test(q))return "Galileo 9: lun–vie 8:00–20:00, sáb–dom 9:00–20:00 (listados públicos; verificar). El horario de Divino Pastor 5 está por confirmar con la tienda.";
+  if(/donde|dónde|direccion|dirección|ubic|tienda|llegar/.test(q))return "Dos obradores: Galileo 9, Chamberí 28015 y Divino Pastor 5, Malasaña 28004 (takeaway). Tel. +34 663 600 284.";
+  if(/encargo|reserva|panettone|roscon|roscón|pedido/.test(q))return "Los encargos de temporada (panettone 42,00 €* listado, roscón) se recogen en tienda. Usa el formulario de encargos de esta demo o llama al +34 663 600 284.";
+  if(/alergen|alérgen|gluten|frutos|ingrediente/.test(q))return "Por seguridad no afirmo alérgenos en esta demo: confirma ingredientes y alérgenos directamente con el obrador antes de consumir.";
+  if(/milhojas|precio|carta|menu|menú|cuesta/.test(q))return "Estrella: milhojas clásico (precio en tienda). Listados públicos: plié gianduja 5,80 €*, pain au chocolat 3,60 €*, croissant pistacho 5,90 €*, galleta OBRAR 9,00 €*. Pueden variar en tienda.";
+  if(/cola|agota|sold|temprano/.test(q))return "Consejo realista: ven temprano. Las piezas estrella se agotan y suele haber cola, sobre todo fines de semana.";
+  if(/hola|buenas/.test(q))return "Hola 🤍 Pregúntame por horarios, tiendas, encargos o productos.";
+  return "Puedo ayudarte con horarios, ubicaciones, encargos y productos de la carta. Para alérgenos, confirma siempre con el obrador.";
+}
+function ask(text){
+  if(!text.trim())return;
+  var u=document.createElement("p");u.className="user";u.textContent=text;log.appendChild(u);
+  var b=document.createElement("p");b.className="bot";b.textContent=reply(text);log.appendChild(b);
+  log.scrollTop=log.scrollHeight;
+}
+document.getElementById("aiForm").addEventListener("submit",function(e){
+  e.preventDefault();var i=document.getElementById("aiInput");ask(i.value);i.value="";
+});
+document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){ask(b.dataset.q);});});
+
+/* Three.js layered pastry */
+function init3D(){
+  if(!window.THREE){document.body.classList.add("no-webgl");return;}
+  var canvas=document.getElementById("scene"),renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});}
+  catch(e){document.body.classList.add("no-webgl");return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(42,1,0.1,100);camera.position.set(0,2.4,11);
+  scene.add(new THREE.AmbientLight(0xfff2dd,0.85));
+  var key=new THREE.DirectionalLight(0xffffff,1.15);key.position.set(5,8,6);scene.add(key);
+  var warm=new THREE.PointLight(0xffb45e,1.1,30);warm.position.set(-6,3,4);scene.add(warm);
+
+  var group=new THREE.Group();scene.add(group);
+  var pastry=new THREE.MeshStandardMaterial({color:0xd9903a,roughness:0.55,metalness:0.05});
+  var pastry2=new THREE.MeshStandardMaterial({color:0xb96f24,roughness:0.6});
+  var cream=new THREE.MeshStandardMaterial({color:0xfff3dc,roughness:0.35});
+  var glaze=new THREE.MeshStandardMaterial({color:0x8a4b16,roughness:0.22,metalness:0.12});
+  var layers=[];
+  /* milhojas stack: alternating puff + cream slabs, rounded via scaled cylinders */
+  for(var i=0;i<7;i++){
+    var isCream=i%2===1;
+    var geo=new THREE.CylinderGeometry(2.15-(isCream?0.12:0),2.3-(isCream?0.12:0),isCream?0.34:0.42,48);
+    var m=new THREE.Mesh(geo,isCream?cream:(i%4===0?pastry:pastry2));
+    m.scale.z=0.72;m.userData.baseY=-1.25+i*0.42;m.position.y=m.userData.baseY;
+    group.add(m);layers.push(m);
+  }
+  /* glaze torus + caramel drip ring */
+  var glazeMesh=new THREE.Mesh(new THREE.TorusGeometry(1.55,0.34,24,64),glaze);
+  glazeMesh.rotation.x=Math.PI/2;glazeMesh.scale.y=1;glazeMesh.scale.z=0.72;
+  glazeMesh.userData.baseY=1.85;glazeMesh.position.y=1.85;group.add(glazeMesh);layers.push(glazeMesh);
+  /* croissant-ish side torus arcs */
+  for(var s=-1;s<=1;s+=2){
+    var arc=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.36,20,40,Math.PI*1.25),pastry);
+    arc.position.set(s*2.75,-1.15,0.4);arc.rotation.set(0.4,s*0.7,s*1.9);
+    arc.userData.baseY=-1.15;arc.userData.side=s;group.add(arc);layers.push(arc);
+  }
+  /* wheat stalks: thin cylinders + grain spheres */
+  var wheatMat=new THREE.MeshStandardMaterial({color:0xd9a94e,roughness:0.7});
+  var wheats=[];
+  for(var w=0;w<9;w++){
+    var stalk=new THREE.Group();
+    var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.05,3.4,8),wheatMat);stalk.add(stem);
+    for(var g=0;g<6;g++){
+      var grain=new THREE.Mesh(new THREE.SphereGeometry(0.14,12,10),wheatMat);
+      grain.scale.y=1.8;grain.position.set((g%2?0.16:-0.16),1.15+g*0.24,0);grain.rotation.z=(g%2?-0.5:0.5);stalk.add(grain);
+    }
+    stalk.position.set(-4.4+w*1.1,-3.4,-2.6);stalk.rotation.z=(w-4)*0.06;
+    scene.add(stalk);wheats.push(stalk);
+  }
+  /* particles: flour / sugar dust */
+  var pGeo=new THREE.BufferGeometry(),N=420,pos=new Float32Array(N*3);
+  for(var p=0;p<N;p++){pos[p*3]=(Math.random()-0.5)*15;pos[p*3+1]=(Math.random()-0.5)*9;pos[p*3+2]=(Math.random()-0.5)*6-1;}
+  pGeo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  var particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xfff6e0,size:0.055,transparent:true,opacity:0.85}));
+  scene.add(particles);
+  /* plate */
+  var plate=new THREE.Mesh(new THREE.CylinderGeometry(3.3,2.6,0.18,56),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.25}));
+  plate.scale.z=0.72;plate.position.y=-1.72;group.add(plate);
+
+  function resize(){
+    var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    group.position.x=w<820?0:1.9;group.scale.setScalar(w<820?0.78:1);
+  }
+  window.addEventListener("resize",resize);resize();
+
+  var clock=new THREE.Clock();
+  function ease(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+  function frame(){
+    requestAnimationFrame(frame);
+    progress+=(target-progress)*(reduced?1:0.07);
+    var t=clock.getElapsedTime(),p=progress;
+    /* explode factor peaks in chapter 4 (p~0.62-0.8), reassembles by end */
+    var explode=ease(Math.min(1,Math.max(0,(p-0.38)/0.24)))*(1-ease(Math.min(1,Math.max(0,(p-0.8)/0.16))));
+    layers.forEach(function(m,i){
+      var spread=(i-3)*0.62*explode;
+      m.position.y=m.userData.baseY+spread+(reduced?0:Math.sin(t*1.1+i)*0.03);
+      if(m.userData.side)m.position.x=m.userData.side*(2.75+explode*0.9);
+      m.rotation.y=explode*(i%2?0.35:-0.35);
+    });
+    group.rotation.y=-0.5+p*Math.PI*1.7+(reduced?0:Math.sin(t*0.35)*0.06);
+    group.rotation.x=0.18-p*0.22;
+    group.position.y=-0.25+Math.sin(p*Math.PI)*0.35;
+    wheats.forEach(function(stalk,i){
+      stalk.position.y=-3.4+Math.max(0,1-p*3.2)*1.6;
+      stalk.rotation.z=(i-4)*0.06+(reduced?0:Math.sin(t*0.9+i)*0.03);
+      stalk.visible=p<0.42;
+    });
+    particles.rotation.y=t*0.02;particles.position.y=Math.sin(t*0.4)*0.18;
+    camera.position.z=11-p*1.6;camera.lookAt(group.position.x*0.55,0,0);
+    renderer.render(scene,camera);
+  }
+  frame();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init3D);else init3D();
+})();
+</script>
+</body>
+</html>

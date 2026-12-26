@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBRAR Madrid — Concepto demo AIRO Studio</title>
+<meta name="description" content="Concepto demo de AIRO Studio para OBRAR Madrid: pastelería y bollería, hojaldre en 3D, carta, encargos y dos obradores.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"OBRAR Madrid (concepto demo)","address":[{"@type":"PostalAddress","streetAddress":"Galileo 9","addressLocality":"Madrid","postalCode":"28015","addressCountry":"ES"},{"@type":"PostalAddress","streetAddress":"Divino Pastor 5","addressLocality":"Madrid","postalCode":"28004","addressCountry":"ES"}],"telephone":"+34 663 600 284"}</script>
+</head>
+<body>
+<a class="skip" href="#carta">Saltar a la carta</a>
+<div class="demo-bar">Concepto demo creado por AIRO Studio para revisión · No es la web oficial de OBRAR · Precios públicos listados, verificar antes de publicar</div>
+<header class="nav" aria-label="Principal">
+<a class="brand" href="#inicio">OBRAR<span>MADRID</span></a>
+<nav><a href="#historia">Historia</a><a href="#carta">Carta</a><a href="#encargos">Encargos</a><a href="#visitanos">Visítanos</a></nav>
+<a class="pill" href="#encargos">Encargar</a>
+</header>
+
+<main id="inicio">
+<!-- 3D SCROLL FILM -->
+<section class="film" id="film" aria-label="Película de hojaldre en 3D controlada por scroll">
+<div class="film-sticky">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true"><div class="pastry-css"><i></i><i></i><i></i><i></i><i></i></div></div>
+<h1 class="giant" aria-label="OBRAR Madrid">OBRAR</h1>
+<p class="giant-sub">MADRID · OBRANDO A DIARIO</p>
+<div class="chapters" aria-live="polite">
+<article class="chapter active" data-chapter="0"><span>01 · Trigo</span><h2>Todo empieza<br>en el grano.</h2><p>Harina, mantequilla y tiempo. La materia prima antes del gesto.</p></article>
+<article class="chapter" data-chapter="1"><span>02 · Masa</span><h2>La masa<br>descansa.</h2><p>Pliegues, frío y paciencia. El obrador visible tras el cristal.</p></article>
+<article class="chapter" data-chapter="2"><span>03 · Laminado</span><h2>Capa sobre<br>capa.</h2><p>El hojaldre se separa al hacer scroll: así se construye la textura.</p></article>
+<article class="chapter" data-chapter="3"><span>04 · Milhojas</span><h2>Anatomía<br>del milhojas.</h2><p>Hojaldre invertido, crema de vainilla y caramelizado. La estrella de la casa.</p></article>
+<article class="chapter" data-chapter="4"><span>05 · A la mesa</span><h2>Recién<br>obrado.</h2><p>Dos obradores en Madrid. Ven temprano: lo bueno se agota.</p><a class="cta" href="#carta">Ver la carta ↓</a></article>
+</div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<p class="scroll-hint">Desliza para obrar ↓</p>
+</div>
+<div class="film-track" aria-hidden="true"></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>HOJALDRE ✦ MILHOJAS ✦ PLIÉ GIANDUJA ✦ PANETTONE ✦ CROISSANT PISTACHO ✦ GALLETA OBRAR ✦ CAFÉ DE ESPECIALIDAD ✦ HOJALDRE ✦ MILHOJAS ✦ PLIÉ GIANDUJA ✦ PANETTONE ✦</div></div>
+
+<!-- FLAVOR CHAPTERS -->
+<section class="flavors" aria-label="Sabores">
+<button class="flavor pistacho" data-flavor="Pistacho"><span>Verde</span><strong>Pistacho</strong><small>Croissant pistacho · 5,90 €*</small></button>
+<button class="flavor gianduja" data-flavor="Gianduja"><span>Dorado</span><strong>Gianduja</strong><small>Plié gianduja · 5,80 €*</small></button>
+<button class="flavor limon" data-flavor="Limón"><span>Ácido</span><strong>Limón</strong><small>Bola limón · 4,90 €*</small></button>
+<button class="flavor vainilla" data-flavor="Vainilla"><span>Suave</span><strong>Vainilla</strong><small>Flan vainilla · 5,60 €*</small></button>
+</section>
+<p class="flavor-note" id="flavorNote" role="status">Toca un sabor: la escena cambia de color, como cambiaría la carta de temporada.</p>
+
+<!-- STORY -->
+<section class="story" id="historia">
+<div><p class="eyebrow">El obrador</p><h2>Entre laboratorio<br>y galería.</h2></div>
+<div class="story-copy">
+<p><strong>Miguel Yeste</strong> — formado con Paco Torreblanca y Albert Adrià, pastelero en Coque (dos estrellas Michelin) — abrió OBRAR en Chamberí en diciembre de 2024 con una obsesión: la masa laminada. Gabriela Vera firma la imagen; Javi Sánchez, la sala y el café.</p>
+<p>Su regla es simple: <em>una pieza puede ser muy bonita, pero si no está deliciosa, no sale.</em> En noviembre de 2026 llegó el segundo obrador, en Malasaña.</p>
+<ul class="awards">
+<li><strong>Solete Guía Repsol</strong><span>Verano 2025</span></li>
+<li><strong>Pastelero Revelación</strong><span>Madrid Fusión · Ene 2026</span></li>
+<li><strong>Pastry Talent of the Year</strong><span>La Liste · 2026 · único español</span></li>
+</ul>
+</div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="carta">
+<p class="eyebrow">Carta · precios públicos listados*</p>
+<h2>La carta,<br>sin colas de dudas.</h2>
+<div class="grid">
+<article class="card hero-card"><span class="tag">Estrella de la casa</span><h3>Milhojas clásico</h3><p>Hojaldre invertido, crema de vainilla, caramelizado.</p><strong>Precio en tienda</strong></article>
+<article class="card"><span class="tag">N.º 1 más pedido</span><h3>Plié Gianduja</h3><p>El favorito de la carta listada.</p><strong>5,80 €*</strong></article>
+<article class="card"><h3>Pain au Chocolat</h3><p>Clásico de hojaldre y chocolate.</p><strong>3,60 €*</strong></article>
+<article class="card"><h3>Croissant Pistacho</h3><p>Laminado relleno de pistacho.</p><strong>5,90 €*</strong></article>
+<article class="card"><h3>Monkey Bread de Canela</h3><p>Para compartir. O no.</p><strong>3,60 €*</strong></article>
+<article class="card"><h3>Galleta OBRAR</h3><p>Chocolate, avellana y caramelo.</p><strong>9,00 €*</strong></article>
+<article class="card"><h3>Bola Tiramisú</h3><p>Postre en formato bola.</p><strong>5,80 €*</strong></article>
+<article class="card"><h3>Flan Vainilla</h3><p>Suave, directo, de obrador.</p><strong>5,60 €*</strong></article>
+<article class="card"><h3>Panettone Chocolate</h3><p>Edición de temporada, por encargo.</p><strong>42,00 €*</strong></article>
+<article class="card"><h3>Croissant Mantequilla</h3><p>El examen diario del hojaldre.</p><strong>2,90 €*</strong></article>
+<article class="card"><h3>Bikinis en brioche</h3><p>Mixto, tres quesos, pastrami, mortadela.</p><strong>desde 12,00 €*</strong></article>
+<article class="card"><h3>Café de especialidad</h3><p>Latte, flat white, matcha y chai.</p><strong>desde 3,50 €*</strong></article>
+</div>
+<p class="fine">* Precios tomados de listados públicos (Uber Eats, dic 2026); pueden incluir recargo de plataforma y variar en tienda. Alérgenos: confirmar siempre con el obrador.</p>
+</section>
+
+<!-- PREORDER -->
+<section class="order" id="encargos">
+<div><p class="eyebrow">Encargos</p><h2>Reserva antes<br>de que se agote.</h2><p>Panettone, roscón y piezas de temporada por encargo, recogida en tienda. Este formulario es una demo: no envía datos a ningún sitio.</p></div>
+<form id="orderForm" novalidate>
+<label>Nombre<input name="name" autocomplete="name" required placeholder="Tu nombre"></label>
+<label>Producto<select name="product"><option>Panettone Chocolate — 42,00 €*</option><option>Milhojas clásico — precio en tienda</option><option>Caja surtida de bollería</option><option>Galleta OBRAR — 9,00 €*</option></select></label>
+<label>Recogida<select name="shop"><option>Galileo 9 · Chamberí</option><option>Divino Pastor 5 · Malasaña (takeaway)</option></select></label>
+<label>Fecha<input type="date" name="date" required></label>
+<button type="submit">Solicitar encargo (demo)</button>
+<p class="form-msg" id="formMsg" role="status"></p>
+</form>
+</section>
+
+<!-- LOCATIONS -->
+<section class="visit" id="visitanos">
+<p class="eyebrow">Visítanos</p><h2>Dos obradores,<br>una obsesión.</h2>
+<div class="places">
+<article><h3>Galileo 9</h3><p>Chamberí · 28015 Madrid<br>El obrador original, desde dic 2024.</p><p><strong>Lun–Vie 8:00–20:00<br>Sáb–Dom 9:00–20:00</strong></p><a href="https://maps.google.com/?q=OBRAR+Galileo+9+Madrid" target="_blank" rel="noopener">Cómo llegar ↗</a></article>
+<article><h3>Divino Pastor 5</h3><p>Malasaña · 28004 Madrid<br>Takeaway y obrador central, desde nov 2026.</p><p><strong>Horario a confirmar<br>con la tienda</strong></p><a href="https://maps.google.com/?q=OBRAR+Divino+Pastor+5+Madrid" target="_blank" rel="noopener">Cómo llegar ↗</a></article>
+<article><h3>Contacto</h3><p>Tel. <a href="tel:+34663600284">+34 663 600 284</a><br>Instagram <a href="https://instagram.com/obrarmadrid" target="_blank" rel="noopener">@obrarmadrid</a></p><p>Consejo: ven temprano. Las piezas estrella se agotan y suele haber cola.</p></article>
+</div>
+<p class="fine">Horario de Galileo según listados públicos mayoritarios; verificar antes de publicar. El de Divino Pastor no se afirma por conflicto entre fuentes.</p>
+</section>
+</main>
+
+<footer>
+<p><strong>OBRAR MADRID</strong> — Obrando a diario.</p>
+<p>Concepto demo de <strong>AIRO Studio</strong> para revisión del cliente. Sin fotografías de OBRAR; escena 3D estilizada original. Ideas de interacción inspiradas en referencias públicas de diseño, sin copiar activos.</p>
+</footer>
+
+<div class="mobile-cta"><a href="tel:+34663600284">Llamar</a><a href="#encargos">Encargar</a><a href="https://maps.google.com/?q=OBRAR+Galileo+9+Madrid" target="_blank" rel="noopener">Cómo llegar</a></div>
+
+<button id="aiBtn" aria-haspopup="dialog" aria-controls="aiPanel">✦ Ayuda 24×7</button>
+<section id="aiPanel" role="dialog" aria-modal="false" aria-label="Asistente demo OBRAR" hidden>
+<header><strong>Asistente OBRAR</strong><span>Demo AIRO · información y encargos</span><button id="aiClose" aria-label="Cerrar asistente">×</button></header>
+<div id="aiLog" aria-live="polite"><p class="bot">Hola 🤍 Soy el asistente demo. Pregúntame por horarios, tiendas, encargos o productos.</p></div>
+<div class="chips"><button data-q="horario">Horarios</button><button data-q="donde">Dónde estáis</button><button data-q="encargo">Encargos</button><button data-q="alergenos">Alérgenos</button></div>
+<form id="aiForm"><label class="sr" for="aiInput">Tu pregunta</label><input id="aiInput" placeholder="Escribe tu pregunta…" autocomplete="off"><button>Enviar</button></form>
+<p class="ai-fine">Información general de la demo. Alérgenos e ingredientes: confirmar siempre con el obrador antes de consumir.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
