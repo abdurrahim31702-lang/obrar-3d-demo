@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OBRAR Madrid — Concepto demo AIRO Studio</title>
-<meta name="description" content="Concepto demo de AIRO Studio para OBRAR Madrid: pastelería y bollería, hojaldre en 3D, carta, encargos y dos obradores.">
+<meta name="description" content="Concepto demo de AIRO Studio para OBRAR Madrid: pastelería y bollería, hojaldre real en capas, carta, encargos y dos obradores.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -26,22 +26,33 @@
 <div class="photo-hero-copy"><p class="eyebrow light">Pastelería &amp; Bollería · Madrid</p><h1 class="giant-photo">OBRAR</h1><p class="hero-line">El milhojas que Madrid<br>hace cola por probar.</p><p class="hero-sub">Hojaldre laminado a diario en Chamberí y Malasaña. Sin web hasta hoy: esta es la propuesta.</p><div class="hero-ctas"><a class="cta solid" href="#carta">Ver la carta</a><a class="cta ghost" href="#encargos">Encargar</a></div></div>
 <p class="photo-credit">Foto: @obrarmadrid / @miguelyeste · demo</p>
 </section>
-<!-- 3D SCROLL FILM -->
-<section class="film" id="film" aria-label="Película de hojaldre en 3D controlada por scroll">
+<!-- REAL PHOTO SLICE: milhojas splitting into layers on scroll -->
+<section class="film" id="film" aria-label="Milhojas real separándose en capas al hacer scroll">
 <div class="film-sticky">
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="fallback" aria-hidden="true"><div class="pastry-css"><i></i><i></i><i></i><i></i><i></i></div></div>
 <p class="giant" aria-hidden="true">HOJALDRE</p>
 <p class="giant-sub">MADRID · OBRANDO A DIARIO</p>
+<div class="slice-stage" aria-hidden="true">
+<div class="slice">
+<div class="slice-strip" style="--i:0;--d:-3;background-position:50% 0.000%"><span class="slice-label">Azúcar & caramelo</span></div>
+<div class="slice-strip" style="--i:1;--d:-2;background-position:50% 16.667%"></div>
+<div class="slice-strip" style="--i:2;--d:-1;background-position:50% 33.333%"><span class="slice-label">Hojaldre invertido</span></div>
+<div class="slice-strip" style="--i:3;--d:0;background-position:50% 50.000%"><span class="slice-label">Crema de vainilla</span></div>
+<div class="slice-strip" style="--i:4;--d:1;background-position:50% 66.667%"></div>
+<div class="slice-strip" style="--i:5;--d:2;background-position:50% 83.333%"><span class="slice-label">Hojaldre crujiente</span></div>
+<div class="slice-strip" style="--i:6;--d:3;background-position:50% 100.000%"><span class="slice-label">Caramelo</span></div>
+</div>
+<div class="slice-plate"></div>
+<p class="slice-credit">Foto real: @obrarmadrid / @miguelyeste · demo</p>
+</div>
 <div class="chapters" aria-live="polite">
-<article class="chapter active" data-chapter="0"><span>01 · Trigo</span><h2>Todo empieza<br>en el grano.</h2><p>Harina, mantequilla y tiempo. La materia prima antes del gesto.</p></article>
+<article class="chapter active" data-chapter="0"><span>01 · La pieza</span><h2>Una porción<br>real.</h2><p>Sin modelos falsos: el milhojas de OBRAR, fotografiado de cerca.</p></article>
 <article class="chapter" data-chapter="1"><span>02 · Masa</span><h2>La masa<br>descansa.</h2><p>Pliegues, frío y paciencia. El obrador visible tras el cristal.</p></article>
-<article class="chapter" data-chapter="2"><span>03 · Laminado</span><h2>Capa sobre<br>capa.</h2><p>El hojaldre se separa al hacer scroll: así se construye la textura.</p></article>
-<article class="chapter" data-chapter="3"><span>04 · Milhojas</span><h2>Anatomía<br>del milhojas.</h2><p>Hojaldre invertido, crema de vainilla y caramelizado. La estrella de la casa.</p></article>
-<article class="chapter" data-chapter="4"><span>05 · A la mesa</span><h2>Recién<br>obrado.</h2><p>Dos obradores en Madrid. Ven temprano: lo bueno se agota.</p><a class="cta" href="#carta">Ver la carta ↓</a></article>
+<article class="chapter" data-chapter="2"><span>03 · Laminado</span><h2>Capa sobre<br>capa.</h2><p>Desliza: la porción se separa en sus capas reales.</p></article>
+<article class="chapter" data-chapter="3"><span>04 · Milhojas</span><h2>Anatomía<br>del milhojas.</h2><p>Hojaldre invertido, crema de vainilla y caramelo. La estrella de la casa.</p></article>
+<article class="chapter" data-chapter="4"><span>05 · A la mesa</span><h2>Recién<br>obrado.</h2><p>Las capas vuelven a su sitio. Dos obradores en Madrid: ven temprano, lo bueno se agota.</p><a class="cta" href="#carta">Ver la carta ↓</a></article>
 </div>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
-<p class="scroll-hint">Desliza para obrar ↓</p>
+<p class="scroll-hint">Desliza para separar las capas ↓</p>
 </div>
 <div class="film-track" aria-hidden="true"></div>
 </section>
@@ -125,7 +136,7 @@
 
 <footer>
 <p><strong>OBRAR MADRID</strong> — Obrando a diario.</p>
-<p>Concepto demo de <strong>AIRO Studio</strong> para revisión del cliente. Fotografías públicas de @obrarmadrid usadas solo en esta demo privada para revisión; sustituir/licenciar antes de publicar. Escena 3D secundaria estilizada. Ideas de interacción inspiradas en referencias públicas de diseño, sin copiar activos.</p>
+<p>Concepto demo de <strong>AIRO Studio</strong> para revisión del cliente. Fotografías públicas de @obrarmadrid usadas solo en esta demo privada para revisión; sustituir/licenciar antes de publicar. Porción real fotografiada separada en capas al hacer scroll. Ideas de interacción inspiradas en referencias públicas de diseño, sin copiar activos.</p>
 </footer>
 
 <div class="mobile-cta"><a href="tel:+34663600284">Llamar</a><a href="#encargos">Encargar</a><a href="https://maps.google.com/?q=OBRAR+Galileo+9+Madrid" target="_blank" rel="noopener">Cómo llegar</a></div>
@@ -139,7 +150,6 @@
 <p class="ai-fine">Información general de la demo. Alérgenos e ingredientes: confirmar siempre con el obrador antes de consumir.</p>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

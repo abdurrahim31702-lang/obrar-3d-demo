@@ -115,3 +115,24 @@ html{scroll-behavior:auto}.marquee div{animation:none}.chapter,.card,.flavor{tra
 .photo-strip figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .story-img{width:100%;border-radius:22px;aspect-ratio:4/3;object-fit:cover;margin-bottom:22px}
 @media(max-width:700px){.photo-strip{grid-template-columns:repeat(2,1fr)}.photo-hero{min-height:88svh}}
+
+/* Real photo slice splitting into layers (replaces fake 3D cylinder) */
+.film{--explode:0;--p:0}
+.film{background:radial-gradient(1000px 620px at 72% 38%,#fff3da,transparent),linear-gradient(160deg,#f9e7c8,#f3d5a4 55%,#eebd7f)}
+.film-track{height:320vh!important}
+.slice-stage{position:absolute;right:clamp(1rem,5vw,4.5rem);top:50%;transform:translateY(-52%);width:min(50vw,620px);perspective:1200px;z-index:3}
+.slice{position:relative;width:100%;aspect-ratio:640/600;transform-style:preserve-3d;transform:rotateY(calc(-7deg + var(--p)*14deg)) rotateX(calc(4deg - var(--explode)*5deg))}
+.slice-strip{position:absolute;left:0;width:100%;height:calc(100%/7 + 1px);top:calc(var(--i)*100%/7);background-image:url("assets/milhojas.jpg");background-size:100% 700%;background-repeat:no-repeat;border-radius:6px;transform:translateY(calc(var(--d)*var(--explode)*clamp(18px,4.2vh,42px))) rotateX(calc(var(--explode)*(var(--d)*-3deg))) scaleX(calc(1 + var(--explode)*.015));box-shadow:0 calc(var(--explode)*22px) calc(var(--explode)*34px) rgba(74,38,8,.38);will-change:transform}
+.slice-label{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(43,26,16,.88);color:#ffe9c4;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.42rem .7rem;border-radius:999px;opacity:var(--explode);pointer-events:none}
+
+.slice-plate{width:88%;height:34px;margin:calc(10px + var(--explode)*46px) auto 0;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,.25) 62%,transparent 72%);border-radius:50%;filter:blur(1px);transform:scaleX(calc(1 + var(--explode)*.08))}
+.slice-credit{text-align:center;font-size:.72rem;font-weight:700;color:rgba(43,26,16,.62);margin:.5rem 0 0}
+.chapters{z-index:4}
+@media(max-width:900px){
+.slice-stage{right:50%;transform:translate(50%,-78%);width:min(88vw,460px);top:46%}
+.slice-label{right:.3rem;transform:translate(0,-50%);font-size:.58rem}
+.slice-label::before{display:none}
+.chapters{bottom:6%}
+.giant{top:8%}
+}
+@media(prefers-reduced-motion:reduce){.film-track{height:220vh!important}}
